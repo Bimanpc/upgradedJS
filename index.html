@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>JavaScript Functions Demo</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #e8edf5;
+    margin: 0;
+    padding: 30px;
+}
+
+.container {
+    max-width: 750px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px #999;
+}
+
+h1 {
+    color: #174a80;
+    text-align: center;
+}
+
+h2 {
+    color: #2676b9;
+}
+
+button {
+    background: #1769aa;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin: 5px;
+}
+
+button:hover {
+    background: #0c4778;
+}
+
+input {
+    padding: 10px;
+    width: 100px;
+    margin: 5px;
+}
+
+.result {
+    background: #edf5ff;
+    padding: 12px;
+    border-radius: 6px;
+    margin-top: 10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>JavaScript Functions</h1>
+<p>Παράδειγμα συναρτήσεων και αυτόματης κλήσης.</p>
+
+<hr>
+
+<h2>1. Κλασική συνάρτηση</h2>
+
+<input type="number" id="x" value="15">
+<input type="number" id="y" value="25">
+
+<button onclick="classicFunction()">
+Υπολογισμός
+</button>
+
+<div class="result" id="result1">
+Αποτέλεσμα:
+</div>
+
+<hr>
+
+<h2>2. Arrow Function</h2>
+
+<button onclick="arrowFunction()">
+Εκτέλεση Arrow Function
+</button>
+
+<div class="result" id="result2">
+Αποτέλεσμα:
+</div>
+
+<hr>
+
+<h2>3. Αυτόματη κλήση συνάρτησης</h2>
+
+<div class="result" id="result3"></div>
+
+<hr>
+
+<h2>4. Αυτόματη κλήση Arrow Function</h2>
+
+<div class="result" id="result4"></div>
+
+<hr>
+
+<h2>5. Παραμετροποιημένη αυτόματη κλήση</h2>
+
+<div class="result" id="result5"></div>
+
+</div>
+
+<script>
+
+// 1. Κλασική σύνταξη
+var getGreater = function(x, y) {
+    if (x >= y)
+        return x;
+    else
+        return y;
+};
+
+function classicFunction() {
+    var x = Number(document.getElementById("x").value);
+    var y = Number(document.getElementById("y").value);
+
+    document.getElementById("result1").innerHTML =
+        "Μεγαλύτερος αριθμός: " + getGreater(x, y);
+}
+
+
+// 2. Arrow Function
+var getGreaterArrow = (x, y) => {
+    if (x >= y)
+        return x;
+    else
+        return y;
+};
+
+function arrowFunction() {
+    var x = Number(document.getElementById("x").value);
+    var y = Number(document.getElementById("y").value);
+
+    document.getElementById("result2").innerHTML =
+        "Μεγαλύτερος αριθμός: " + getGreaterArrow(x, y);
+}
+
+
+// 3. Αυτόματη κλήση κλασικής συνάρτησης
+(function test() {
+    document.getElementById("result3").innerHTML =
+        "Η συνάρτηση εκτελέστηκε αυτόματα!";
+})();
+
+
+// 4. Αυτόματη κλήση Arrow Function
+(() => {
+    document.getElementById("result4").innerHTML =
+        "Η Arrow Function εκτελέστηκε αυτόματα!";
+})();
+
+
+// 5. Παραμετροποιημένη αυτόματη κλήση
+((par) => {
+    document.getElementById("result5").innerHTML =
+        "Μήνυμα: " + par;
+})("Hello there!");
+
+</script>
+
+</body>
+</html>
